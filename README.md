@@ -19,6 +19,9 @@ This repository hosts a collection of informative, interactive web applications 
 - **Description**: An interactive guide to Europe's budget hotel chains and hostels. Helps travelers filter, compare, and discover budget accommodations across Europe.
 - **Language**: English / Traditional Chinese
 
+### 4. [Norbury｜三層住宅 3D 導覽](./norbury/)
+- Interactive Three.js study of a three-storey house with floor plans, interior views, optional furniture and GLB export. Dimensions are approximate.
+
 ## Repository Structure
 
 ```
@@ -29,6 +32,8 @@ This repository hosts a collection of informative, interactive web applications 
 ├── evergrate/            # evergrate recipe web page
 │   └── index.html
 ├── eurostay/             # EuroStay budget hotel guide
+│   └── index.html
+├── norbury/              # Norbury Three.js viewer
 │   └── index.html
 └── README.md
 ```
