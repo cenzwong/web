@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Norbury 476 · 3D</title><style>
+*{box-sizing:border-box}body{height:100dvh;margin:0;color:#233e37;font:14px Arial,sans-serif;background:radial-gradient(ellipse at 54% 43%,#fbfaf5,#e6e3d9);overflow:hidden}canvas{position:fixed;inset:0;touch-action:none}header,section,footer,aside,nav{position:fixed;z-index:2}header{left:4%;top:5%;pointer-events:none}small{font:bold 10px monospace;letter-spacing:2px;color:#60746c}h1{font:normal 48px Georgia;margin:6px 0}p{line-height:1.65;margin:5px 0;color:#556660}section{top:5%;right:4%;display:flex;gap:5px}button,select{cursor:pointer;border:none;color:inherit;background:#fffdf7ed;padding:12px 15px;font:bold 13px Arial;border-radius:22px}button:hover{background:#d7e2d8}.on{background:#23493f!important;color:white}nav{top:40%;left:4%;display:grid;gap:5px}nav button{text-align:left}nav b{display:inline-block;width:32px;font:14px monospace}footer{bottom:4%;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;background:#fffdf7ed;padding:5px;border-radius:29px;box-shadow:0 4px 24px #44332214}aside{right:4%;bottom:6%;font-size:12px;color:#53675e}dialog{color:inherit;border:none;border-radius:18px;max-width:min(410px,92vw);padding:24px;background:#fffcf5}dialog::backdrop{background:#142d2855}dialog button{margin-top:14px}a{color:inherit}#rooms{position:fixed;top:16%;left:50%;transform:translateX(-50%);z-index:3} [hidden]{display:none} 
+@media(max-width:800px),(max-height:550px){header{top:3%}h1{font-size:30px}header p,aside,small{display:none}section{top:3%}button,select{padding:11px 12px;font-size:12px}nav{top:auto;bottom:12%;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap}nav b{width:auto;margin-right:5px}footer{bottom:3%}#rooms{top:11%}}
+@media(max-height:550px){nav{left:2%;bottom:4%;transform:none;display:grid}#rooms{top:4%}}
+
+body{user-select:none;-webkit-user-select:none}header{text-shadow:0 1px 6px #fffc}body.walk header{display:none}#actions{position:fixed;left:50%;top:5%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap;z-index:4}#actions:empty{display:none}
+#stick{position:fixed;z-index:4;bottom:18%;left:6%;width:106px;height:106px;border-radius:50%;border:1px solid #fff9;background:#214b4366;touch-action:none;box-shadow:0 4px 20px #0001}#stick i{display:block;margin:29px;background:#fffdf6;width:46px;height:46px;border-radius:50%;pointer-events:none;box-shadow:0 3px 6px #0002}
+#guide{position:fixed;bottom:17%;right:5%;z-index:3;color:white;background:#20372ede;padding:8px 12px;border-radius:16px;font-size:12px;pointer-events:none}
+#rooms{top:5%;left:16%}body.walk aside{display:none}button{touch-action:manipulation}dialog{user-select:text}
+@media(max-width:800px){#actions{top:10%}#rooms{left:4%;transform:none;top:3%;max-width:43%}#guide{bottom:23%}#stick{bottom:21%}h1{font-size:27px}}
+@media(max-height:550px){#actions{top:4%}#stick{bottom:6%;left:auto;right:4%}#guide{display:none}#rooms{top:4%;left:3%;transform:none}}
+#lens{position:fixed;right:5%;bottom:24%;z-index:4;display:flex;background:#fffdf7ed;border-radius:25px;padding:3px;box-shadow:0 2px 12px #172e2326}
+#lens[hidden]{display:none}#lens button{background:transparent;padding:12px 14px}
+@media(max-width:800px){#lens{bottom:29%}}
+@media(max-height:550px){#lens{bottom:4%;right:50%;transform:translateX(50%);margin-bottom:56px}}
+#solar,#compass{position:fixed;z-index:5}
+#solar{width:min(410px,95vw);bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fffef7f7;padding:12px 16px;border-radius:22px;box-shadow:0 5px 32px #142f3320;color:#24443b;font-size:12px}
+.sunrow{display:flex;gap:5px;align-items:center;justify-content:space-between;white-space:nowrap}
+.sunrow+.sunrow{margin-top:6px}#solar button,#day{padding:8px 10px;border:0;border-radius:16px;color:inherit;font:bold 12px Arial;background:#e9eee8}#day{width:129px;min-width:0}#hour{font:bold 16px monospace}#clock{width:100%;margin:3px 0;height:25px;accent-color:#bb681c;cursor:pointer}
+body.study :is(footer,aside,nav){display:none}body.night header,body.night header *{color:#f5f3eb;text-shadow:none}
+#compass{top:18%;right:5%;width:70px;height:70px;border-radius:50%;background:#fffdf7de;pointer-events:none;border:1px solid #ffffff80}
+#rose,#bearing{position:absolute;inset:0;text-align:center}#rose strong{font:700 12px monospace;color:#b54631}#bearing{color:#de7809;font:20px/1 Arial}#rose:after{content:'';position:absolute;top:23%;height:53%;width:15%;left:42.5%;background:linear-gradient(#c25335 50%,#29483d 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media(max-width:960px){body.site #actions{top:11%}body.site #actions button{padding:10px 13px}body.site header p,body.site header small{display:none}body.site h1{font-size:25px}body.site section button{padding:11px 10px}#compass{top:18%;width:57px;height:57px}#solar{padding:9px 11px}#solar button{padding:8px}#solar span{font-size:11px}}
+@media(max-width:370px){#solar button{padding:7px 5px}#hour{font-size:13px}#day{width:111px}}
+@media(max-height:550px) and (orientation:landscape){body.site #actions{top:3%}body.site header{display:none}#solar{width:315px;right:8px;left:auto;transform:none;bottom:7px}#compass{top:19%;right:3%}body.site #actions{left:28%}}
+#solar button.on{color:white}#solar button:active{opacity:.8}
+@media(max-width:960px){body.site #actions button{padding:10px 11px}}
+@media(max-width:350px){body.site #actions button{padding:10px 8px}}
+@media(min-width:961px) and (max-width:1100px){body.site #actions button{padding:11px}}
+#exportBox{width:410px;max-height:90dvh;color:#23493f}#exportBox h2{margin:9px 0 15px}.choice{display:flex;padding:12px 8px;gap:8px;margin:6px 0;border:1px solid #dadfd7;border-radius:12px;font-weight:bold;cursor:pointer}.choice:has(:checked){background:#e7efe6;border-color:#38755d}.choice:has(:disabled){opacity:.6;cursor:default}#options input{accent-color:#23493f;align-self:flex-start;flex-shrink:0}#options em{display:block;font:normal 12px/1.5 Arial;color:#53655c;margin-top:5px}#preferences{padding:10px 0}#preferences label{margin-right:10px;line-height:2}#message{font-size:12px}#cancelExport{background:#eeeae2}#download:disabled{opacity:.65}
+@media(max-width:410px){section button,body.site section button{padding:10px 7px}body.site h1{font-size:23px}#rooms{max-width:34%}}
+@media(min-width:961px) and (max-width:1160px){body.site #actions{top:13%}}
+</style>
+<header><small>WILLOW GROVE &nbsp; / &nbsp; 476</small><h1>Norbury</h1><p id="sub"></p></header>
+<section><button id="study" hidden>☀ 日照</button><button id="furn" class="on">傢俬</button><button id="exportOpen">匯出</button><button id="info">資料</button></section>
+<nav id="levels"></nav><select id="rooms" hidden></select>
+<footer id="modes"><button>立體</button><button>平面</button><button>行走</button><button id="reset">↺ 重設</button></footer>
+<div id="lens" role="group" aria-label="行走視角" hidden><button class="on" aria-pressed="true">標準</button><button aria-pressed="false">廣角</button></div><div id="actions"></div><div id="stick" hidden><i></i></div><div id="guide" hidden>左邊移動 · 拖動畫面轉向</div><aside id="hint">拖動旋轉 · 雙指縮放</aside>
+<div id="compass" hidden><div id="rose"><strong>N</strong><i id="bearing">☀</i></div></div>
+<div id="solar" hidden>
+<div class="sunrow"><output id="hour"></output><span id="angles"></span><button id="play">▶ 播放</button></div>
+<input aria-label="英國時間" type="range" id="clock" min="0" step="5" max="1435" value="900">
+<div class="sunrow"><input type="date" id="day" aria-label="日期" min="2000-01-01" max="2099-12-31"><button data-date="03-20">春分</button><button data-date="06-21">夏至</button><button data-date="12-21">冬至</button></div>
+<div class="sunrow"><span id="rise"></span><button id="neighbour" class="on">477 陰影</button><button id="cars" class="on">車輛</button></div>
+</div>
+<dialog id="details"><small>NORBURY &nbsp; / &nbsp; MODEL NOTES</small><h2>Willow Grove · 476</h2><p>面向大門，左邊車道旁係 476。按睇樓影片、三層平面圖同正面參考圖重建。右邊相連屋只展示外形。</p><p>立體模式會收起靠近鏡頭嘅外牆。行走模式用左邊搖桿或 WASD／方向鍵移動，拖動畫面轉向。用「標準」或「廣角」切換視野。廣角會拉闊畫面邊緣，判斷空間比例時建議用標準。行向樓梯，繼續向前就會沿轉角上落樓。放手會停低，向後可以原路退返。亦可以用上落樓按鈕自動行完整段樓梯。房間選單可以直接跳到指定位置。</p><p>日照採用 Wixams 近似座標、SunCalc 同英國當地時間。按總圖估算正門 107°、後園 287°。橙色太陽代表太陽方位，N 指北。「總圖」預設北向上，476 喺 475 下方，車位再落就係 477 方向。預設夏至下午三點，可拖動時間或播放一日。夜間窗光同門燈係示意。</p><p>後園、兩個串連車位、圍欄及 477 一帶嘅遮陰按圖片估算。477 只投影，未計其他周邊建築、樹木、地勢同雲量。日照模式只模擬戶外，唔代表實際採光時數。</p><p>尺寸按同款屋型同圖片比例估算。樓梯、樓底、斜頂、門窗、背面同室外環境經簡化。門口以開口表示，傢俬同地板只供示意。可選擇匯出完整住宅或室內間隔。</p><p><a href="https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-476-h8834476/" target="_blank" rel="noopener">Barratt · Plot 476 ↗</a></p><button id="fromNotes" class="on">匯出模型</button> <button onclick="details.close()">關閉</button></dialog>
+<dialog id="exportBox" aria-labelledby="exportTitle"><form id="options">
+<small>NORBURY　/　476</small>
+<h2 id="exportTitle">匯出 3D 模型</h2>
+<label class="choice"><input type="radio" name="type" value="Complete" checked><span>完整住宅 · GLB<em>三層室內、樓梯、磚牆、門窗同斜屋頂，適合 Blender 編輯。</em></span></label>
+<label class="choice"><input type="radio" name="type" value="Interior"><span>室內間隔 · GLB<em>保留三層圍牆、間隔同樓梯，移除外飾同外屋頂。</em></span></label>
+<label class="choice"><input type="radio" name="type" value="Printable"><span>3D 打印 · 3MF<em id="printInfo">1:100 固定模型，三層同屋頂分開平放，無卡扣。已通過切片測試，未實物試印。</em></span></label>
+<p id="printNotes" hidden>毫米單位。屋身約 43.8 × 93.2 mm，連屋頂高約 99.1 mm。頂樓由矮牆位置分件，樓梯係實心，首層樓梯底封平。門窗及屋頂已簡化。請按打印機調整擺位同支撐。</p><div id="preferences">
+<label><input type="checkbox" id="staged" checked>示意傢俬</label>
+<label><input type="checkbox" id="context">地盤環境</label>
+<em>地盤環境包括花園、圍欄、車道、兩架車同相連嘅 475 外形。GLB 以米為單位，尺寸屬估算。</em></div>
+<p id="message" role="status"></p>
+<button class="on" id="download" type="submit">下載 GLB</button> <button id="cancelExport" type="button">關閉</button>
+</form></dialog>
+<script>
+SCRIPT
+</script></html>
